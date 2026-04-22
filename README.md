@@ -9,7 +9,7 @@ When you request a Facebook data dump, the JPEGs, PNGs, GIFs, and MP4s you get b
 The output is a triaged tree organized by capture date:
 
 ```
-/opt/backup-pix/exifed/
+/opt/backup-facebook/exifed/
 ├── 2014/09/13/10152549062849873.jpg
 ├── 2017/09/17/10155873784814873.jpg
 ├── 2019/01/14/2141323906121044.jpg
@@ -45,8 +45,8 @@ python3 -m pip install --user -r requirements.txt
 Facebook delivers the dump as one or several ZIPs (`facebook-<user>-<date>-1of3.zip`, …). Unpack **all of them into the same directory**; they share a common layout and merge cleanly:
 
 ```bash
-mkdir -p /opt/backup-pix/consolidated
-cd /opt/backup-pix/consolidated
+mkdir -p /opt/backup-facebook/consolidated
+cd /opt/backup-facebook/consolidated
 for z in ~/Downloads/facebook-*-of-*.zip; do unzip -n "$z"; done
 ```
 
@@ -69,7 +69,7 @@ If your dump includes the top-level `your_facebook_activity/` prefix directory, 
 
 ```bash
 # full run
-python3 reexif.py --root /opt/backup-pix/consolidated --out /opt/backup-pix/exifed
+python3 reexif.py --root /opt/backup-facebook/consolidated --out /opt/backup-facebook/exifed
 
 # scan only — prints the manifest summary, writes nothing
 python3 reexif.py --dry-run
@@ -80,8 +80,8 @@ python3 reexif.py --limit 50 --out /tmp/exifed_smoke -v
 
 | Flag | Default | Purpose |
 |---|---|---|
-| `--root` | `/opt/backup-pix/consolidated` | Consolidated dump root |
-| `--out` | `/opt/backup-pix/exifed` | Output tree (`YYYY/MM/DD/…`) |
+| `--root` | `/opt/backup-facebook/consolidated` | Consolidated dump root |
+| `--out` | `/opt/backup-facebook/exifed` | Output tree (`YYYY/MM/DD/…`) |
 | `--dry-run` | off | Scan + report only |
 | `--limit N` | 0 (no limit) | Process at most N media files |
 | `-v`, `--verbose` | off | Debug logging |
